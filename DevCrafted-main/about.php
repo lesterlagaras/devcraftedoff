@@ -1,0 +1,80 @@
+<?php
+session_start(); // ✅ Start session for account tracking
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - DevCrafted</title>
+
+  <!-- ✅ Google Analytics tracking code -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WH5MT1YXHM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WH5MT1YXHM');
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hamburger.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">DevCrafted</div>
+      <div class="hamburger" id="hamburger">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="plugins.php">Plugins</a></li>
+        <li><a href="server.php">Servers</a></li>
+        <li><a href="models.php">Models</a></li>
+        <li><a href="about.php" class="active">About</a></li>
+
+        <!-- Account Button -->
+        <li>
+          <a href="<?php echo isset($_SESSION['username']) ? 'dashboard.php' : 'register.php'; ?>">
+            Account
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <main>
+    <section class="about">
+      <h1>About Us</h1>
+      <p>
+        Welcome to <strong>DevCrafted</strong> — your friendly hub for Minecraft plugins.  
+        Our mission is to provide developers and server owners with high-quality, ready-to-use plugins  
+        that make managing and enhancing Minecraft servers easier and more fun.  
+      </p>
+      <p>
+        We’re building a community where developers can showcase their work,  
+        and players can discover plugins that bring new possibilities to the game.  
+      </p>
+      <p>
+        Join us as we craft a better Minecraft experience — one plugin at a time!  
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 DevCrafted | Crafted with ❤️ for the Minecraft community</p>
+    <div class="social-links">
+      <a href="https://discord.gg/qfEtkuKPdG" target="_blank"><i class="fa-brands fa-discord"></i></a>
+      <a href="https://www.tiktok.com/@devcrafted8?_t=ZS-8zUWpv3wUlu&_r=1" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="hamburger.js"></script>
+</body>
+</html>

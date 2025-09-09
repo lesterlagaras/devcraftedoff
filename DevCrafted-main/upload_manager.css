@@ -1,0 +1,262 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1e1e2e;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/* Navbar */
+header {
+    background-color: #2a2a3b;
+    padding: 15px 30px;
+    position: relative;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4ade80; /* green accent */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f5f5f5;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #4ade80;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #f5f5f5;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin: 50px 0 40px;  /* spacing top & bottom */
+    padding: 0 20px;
+}
+
+.page-header h1 {
+    font-size: 2.4rem;
+    color: #4ade80;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.page-header p {
+    color: #ccc;
+    font-size: 1.05rem;
+}
+
+/* Upload Manager Table */
+.table-container {
+    width: 90%;
+    margin: 30px auto;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #2a2a3b;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+}
+
+thead {
+    background: #333344;
+}
+
+thead th {
+    padding: 15px;
+    color: #4ade80;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #444;
+    font-size: 0.95rem;
+    color: #e5e5e5;
+}
+
+/* Action Buttons */
+.btn-action {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    margin: 0 4px;
+}
+
+.btn-edit {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+.btn-delete {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+.btn-download {
+    background: #4ade80;
+    color: #1e1e2e;
+}
+
+.btn-download:hover {
+    background: #22c55e;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2a2a3b;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #4ade80;
+}
+
+.hero p {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+/* Featured Section Heading */
+.featured h2 {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 1.6rem;
+    color: #f5f5f5;
+}
+
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        background-color: #1e1e1e;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 10;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    /* Table adjustments */
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    table {
+        font-size: 0.9rem;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: none; /* hide header */
+    }
+
+    tbody tr {
+        margin-bottom: 1rem;
+        border: 1px solid #333;
+        border-radius: 8px;
+        padding: 10px;
+        background: #1e1e1e;
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+        border-bottom: 1px solid #333;
+    }
+
+    tbody td:last-child {
+        border-bottom: none;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #4ade80;
+        flex: 1;
+        text-align: left;
+    }
+
+    tbody td span {
+        flex: 2;
+        text-align: right;
+    }
+}

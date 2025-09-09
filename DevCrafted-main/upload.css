@@ -1,0 +1,141 @@
+/* Upload Page - DevCrafted */
+body {
+    background-color: #1e1e2e;
+    color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Navbar reuse from main */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2a2a3b;
+    padding: 15px 30px;
+    position: relative;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4ade80;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f5f5f5;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #4ade80;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none; /* hide sa desktop */
+    font-size: 2rem;
+    cursor: pointer;
+    color: #f5f5f5;
+}
+
+/* Upload Container */
+.upload-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #2a2a3b;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.upload-container h2 {
+    text-align: center;
+    color: #4ade80;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Styles */
+.upload-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.upload-container label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #f5f5f5;
+}
+
+.upload-container input[type="text"],
+.upload-container textarea {
+    padding: 0.7rem;
+    border-radius: 8px;
+    border: 1px solid #4ade80;
+    background-color: #1e1e2e;
+    color: #f5f5f5;
+    font-size: 1rem;
+    width: 100%;
+    resize: none;
+}
+
+.upload-container input[type="text"]::placeholder,
+.upload-container textarea::placeholder {
+    color: #cccccc;
+}
+
+.upload-container input[type="text"]:focus,
+.upload-container textarea:focus {
+    outline: none;
+    border-color: #22c55e;
+    box-shadow: 0 0 5px #22c55e;
+}
+
+/* Upload Button */
+.upload-container .btn {
+    padding: 0.8rem 1rem;
+    background-color: #4ade80;
+    border: none;
+    border-radius: 8px;
+    color: #1e1e2e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-container .btn:hover {
+    background-color: #22c55e;
+    transform: scale(1.05);
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none; /* hidden by default sa mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        background-color: #1e1e1e;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 10;
+    }
+
+    .nav-links.active {
+        display: flex; /* show kapag active */
+    }
+
+    .hamburger {
+        display: block; /* show hamburger sa mobile */
+    }
+}
